@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Special for You... ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #fff0f5; /* Soft pastel pink background */
+            color: #4a2834;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Floating background decoration */
+        .bg-deco {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.25;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(12deg); }
+        }
+        
+        /* 3-Column Layout: Hello Kitty | Countdown Card | Love Message */
+        .main-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1150px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Center Countdown Card */
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            padding: 35px 20px;
+            border-radius: 30px;
+            border: 3px solid #ffb6c1;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+            flex-shrink: 0;
+        }
+
+        /* LEFT SIDE: Pure CSS Hello Kitty */
+        .hello-kitty-companion {
+            position: relative;
+            width: 110px;
+            height: 85px;
+            background: #ffffff;
+            border: 3px solid #4a2834;
+            border-radius: 50px / 40px;
+            flex-shrink: 0;
+        }
+        /* Ears */
+        .hello-kitty-companion::before, .hello-kitty-companion::after {
+            content: '';
+            position: absolute;
+            top: -9px;
+            width: 0;
+            height: 0;
+            border-bottom: 26px solid #ffffff;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            z-index: -1;
+        }
+        .hello-kitty-companion::before { left: 5px; transform: rotate(-33deg); }
+        .hello-kitty-companion::after { right: 5px; transform: rotate(33deg); }
+        
+        .ear-border-l, .ear-border-r {
+            position: absolute;
+            top: -6px;
+            width: 26px;
+            height: 3px;
+            background: #4a2834;
+            z-index: -2;
+        }
+        .ear-border-l { left: -2px; transform: rotate(52deg); }
+        .ear-border-r { right: -2px; transform: rotate(-52deg); }
+
+        .hk-eyes {
+            position: absolute;
+            top: 36px;
+            width: 9px;
+            height: 12px;
+            background: #4a2834;
+            border-radius: 50%;
+        }
+        .hk-eyes.left { left: 26px; }
+        .hk-eyes.right { right: 26px; }
+
+        .hk-nose {
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 11px;
+            height: 8px;
+            background: #ffdb58;
+            border: 2px solid #4a2834;
+            border-radius: 50%;
+        }
+
+        .hk-whiskers {
+            position: absolute;
+            width: 16px;
+            height: 3px;
+            background: #4a2834;
+            border-radius: 2px;
+        }
+        .wk-l1 { left: -6px; top: 36px; transform: rotate(10deg); }
+        .wk-l2 { left: -9px; top: 44px; }
+        .wk-l3 { left: -6px; top: 52px; transform: rotate(-10deg); }
+        .wk-r1 { right: -6px; top: 36px; transform: rotate(-10deg); }
+        .wk-r2 { right: -9px; top: 44px; }
+        .wk-r3 { right: -6px; top: 52px; transform: rotate(10deg); }
+
+        .hk-bow {
+            position: absolute;
+            right: 5px;
+            top: -2px;
+            width: 15px;
+            height: 15px;
+            background: #ff69b4;
+            border: 2px solid #4a2834;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .hk-bow::before, .hk-bow::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #ff69b4;
+            border: 2px solid #4a2834;
+            border-radius: 50%;
+            top: -3px;
+        }
+        .hk-bow::before { left: -15px; }
+        .hk-bow::after { right: -15px; }
+
+        /* RIGHT SIDE: Always-visible Romantic Message Card */
+        .side-love-card {
+            max-width: 280px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            border: 2px dashed #ffb6c1;
+            padding: 30px 22px;
+            border-radius: 24px;
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.25);
+            flex-shrink: 1;
+            animation: float 6s ease-in-out infinite alternate;
+        }
+        .side-love-card h3 {
+            color: #d44172;
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .side-love-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #5c3a43;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #d44172;
+        }
+        
+        /* Countdown Layout */
+        .countdown {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+        .time-box {
+            background: #ffe4e1;
+            padding: 12px 5px;
+            border-radius: 20px;
+            width: 23%;
+            border: 1px dashed #ffb6c1;
+        }
+        .number {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #b03060;
+            display: block;
+        }
+        .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8b475d;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+        
+        /* Photo Grid Layout */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .photo-frame {
+            background: transparent;
+            height: 160px;
+            perspective: 1000px;
+            cursor: pointer;
+            transform: rotate(var(--r));
+            transition: transform 0.3s ease;
+        }
+        .photo-frame:hover {
+            transform: scale(1.03) rotate(0deg);
+            z-index: 10;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            background: white;
+            padding: 6px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .photo-frame.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: calc(100% - 12px);
+            height: calc(100% - 12px);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: #ffe4e1;
+        }
+        .card-back {
+            background: #fff5f7;
+            border: 2px dashed #ffb6c1;
+            color: #5c3a43;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        .card-back p {
+            font-size: 0.8rem;
+            line-height: 1.3;
+            font-weight: 500;
+        }
+
+        /* HIDDEN BIRTHDAY REVEAL SCREEN */
+        #birthday-message {
+            display: none;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            max-width: 600px;
+            width: 100%;
+        }
+        .romantic-title {
+            font-size: 2.8rem;
+            color: #d44172;
+            margin-bottom: 25px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .romantic-letter {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4a2834;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px 25px;
+            border-radius: 24px;
+            border-left: 5px solid #d44172;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            text-align: left;
+            white-space: pre-line;
+        }
+        
+        /* Mobile adjustment to stack everything cleanly */
+        @media (max-width: 960px) {
+            .main-layout {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .side-love-card {
+                max-width: 480px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-deco" style="top: 8%; left: 4%; --r: -5deg;">🌸</div>
+    <div class="bg-deco" style="top: 15%; right: 6%; animation-delay: 1s;">🎀</div>
+    <div class="bg-deco" style="bottom: 10%; left: 6%; animation-delay: 2s;">🌸</div>
+    <div class="bg-deco" style="bottom: 14%; right: 4%; --r: 8deg; animation-delay: 1.5s;">💝</div>
+
+    <div class="main-layout" id="countdown-wrapper">
+        
+        <div class="hello-kitty-companion">
+            <div class="ear-border-l"></div>
+            <div class="ear-border-r"></div>
+            <div class="hk-bow"></div>
+            <div class="hk-eyes left"></div>
+            <div class="hk-eyes right"></div>
+            <div class="hk-nose"></div>
+            <div class="hk-whiskers wk-l1"></div>
+            <div class="hk-whiskers wk-l2"></div>
+            <div class="hk-whiskers wk-l3"></div>
+            <div class="hk-whiskers wk-r1"></div>
+            <div class="hk-whiskers wk-r2"></div>
+            <div class="hk-whiskers wk-r3"></div>
+        </div>
+
+        <div class="container">
+            <h1>Counting down every second until you turn 21...</h1>
+            
+            <div class="countdown">
+                <div class="time-box"><span class="number" id="days">00</span><span class="label">Days</span></div>
+                <div class="time-box"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+                <div class="time-box"><span class="number" id="minutes">00</span><span class="label">Min</span></div>
+                <div class="time-box"><span class="number" id="seconds">00</span><span class="label">Sec</span></div>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #b03060; margin-bottom: 5px; font-weight: 500;">✨ Tap the pictures for a surprise ✨</p>
+
+            <div class="photo-grid">
+                <div class="photo-frame" style="--r: -3deg;" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="her.jpeg" alt="Her"></div>
+                        <div class="card-back">
+                            <p>Te ves extremadamente hermosa en esta foto y en todas, la primera fotito que te saque y ahora no puedo parar de sacarte fotitos! 💕</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="photo-frame" style="--r: 2deg;" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="couple.jpeg" alt="Us"></div>
+                        <div class="card-back">
+                            <p>Cada dia nuevo contigo es mi nuevo dia favorito, te amo! 💖</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="photo-frame" style="--r: -1deg;" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="firstphoto.jpeg" alt="Our First Photo"></div>
+                        <div class="card-back">
+                            <p>Nuestra primera fotito, te volveria a escoger un millon de veces. 🌸</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="photo-frame" style="--r: 4deg;" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="angel.jpeg" alt="My Angel"></div>
+                        <div class="card-back">
+                            <p>Mi pequeño Angel. Eres el mejor regalo que Dios me pudo dar! 🥂</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-love-card">
+            <h3>Para Mi Persona Favorita 💝</h3>
+            <p>Te amo eternamente, intensamente y por completo. Con cada segundo que disminuye en este temporizador, mi corazón solo late más fuerte por ti. Te amaré hasta mi último momento, porqué eres mucho más de lo que soñe un día. ✨</p>
+        </div>
+
+    </div>
+
+    <div id="birthday-message">
+        <div style="font-size: 3.5rem; margin-bottom: 10px;">🌸🐱💝</div>
+        <h2 class="romantic-title">Happy 21st Birthday, My Universe! 🎉</h2>
+        <div class="romantic-letter">
+            To the love of my life,
+
+            Happy 21st Birthday! From this moment on, and for all the days that follow, I promise to stand by your side, protect your smile, and hold your hand through everything. 
+
+            You are my home, my peace, and my greatest blessing. I love you deeply, passionately, and completely—until my very last breath. 
+
+            Thank you for being you, and for letting me love you. Today is all yours. 💕
+        </div>
+    </div>
+
+    <script>
+        function flipCard(element) {
+            element.classList.toggle('flipped');
+        }
+
+        // TARGET DATE: June 29, 2026 at 8:45 PM Costa Rica Time
+        const birthdayDate = new Date(2026, 5, 29, 20, 45, 0).getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = birthdayDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                // Completely hide the countdown wrapper layout section
+                document.getElementById("countdown-wrapper").style.setProperty("display", "none", "important");
+                
+                // Unveil the grand birthday reveal message
+                const messageScreen = document.getElementById("birthday-message");
+                messageScreen.style.display = "block";
+                setTimeout(() => { messageScreen.style.opacity = 1; }, 50);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }, 1000);
+    </script>
+</body>
+</html>
